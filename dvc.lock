@@ -67,8 +67,8 @@ stages:
       size: 3815
     - path: src/models/train.py
       hash: md5
-      md5: 0dd0d41ec797c414f0f4634b0c1e7a40
-      size: 13736
+      md5: 47111721a0d38dd78476da9c5e7ef640
+      size: 12163
     params:
       params.yaml:
         data.test_size: 0.2
@@ -77,16 +77,16 @@ stages:
         model.experiment_name: house-price-prediction
         train.model: random_forest
         train.random_forest:
-          n_estimators: 50
+          n_estimators: 100
           max_depth: 10
           min_samples_split: 2
         train.random_state: 42
     outs:
     - path: metrics.json
       hash: md5
-      md5: 9cf4b36f64b8a2434b33e62466959b6c
-      size: 64
+      md5: 3fdd29dad74df871b18459971f801741
+      size: 65
     - path: models/model.pkl
       hash: md5
-      md5: 07037f87b45321c15f7143c1e7291a33
-      size: 420481
+      md5: 6bbf4584c78b5d898afd675d53b9c765
+      size: 581777

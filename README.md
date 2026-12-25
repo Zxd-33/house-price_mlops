@@ -19,7 +19,7 @@ price prediction, built from scratch using industry-standard tooling.
 ## 📁 Project Structure
 
 ```
-house-price-mlops/
+house-price_mlops/
 ├── .github/workflows/   # GitHub Actions CI/CD
 ├── data/
 │   ├── raw/             # Immutable source data (DVC-tracked)
@@ -45,8 +45,8 @@ house-price-mlops/
 
 ```bash
 # 1. Clone and set up environment
-git clone <your-repo-url>
-cd house-price-mlops
+git clone <your-repo-url> house-price_mlops
+cd house-price_mlops
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 

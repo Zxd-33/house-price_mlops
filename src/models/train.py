@@ -17,6 +17,7 @@ Usage (standalone):
 
 import json
 import logging
+import sys
 import tempfile
 from pathlib import Path
 
@@ -280,6 +281,7 @@ def register_as_challenger(run_id: str, params: dict) -> str:
 
 # ------- Pipeline entry point -------
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     params = load_params()
 
     features_path = params["data"]["features_path"]
