@@ -78,17 +78,14 @@ jobs:
         run: pip install -r requirements.txt
 
       # The runner starts empty — it has no DVC remote at all. We create
-      # a throwaway one, entirely on the runner, so dvc push/pull have
-      # somewhere to work. This does NOT connect to your laptop's remote;
-      # every run starts fresh, which is why we pull, reproduce, and push
-      # all within this same job, on this same machine.
+      # a throwaway one, entirely on the runner, so dvc push has somewhere
+      # to store outputs. This does NOT connect to your laptop's remote;
+      # every run starts fresh, so the pipeline reproduces and pushes its
+      # outputs within this same job, on this same machine.
       - name: Configure a DVC remote for this run
         run: |
           mkdir -p /tmp/dvc-remote
           dvc remote add -d ci_remote /tmp/dvc-remote
-
-      - name: Pull data
-        run: dvc pull
 
       # train.py expects a real MLflow server to log to. The runner has
       # none by default, so we start one ourselves, in the background,
